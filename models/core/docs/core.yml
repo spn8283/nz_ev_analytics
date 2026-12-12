@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: core_dim_district
+    description: "{{ doc('core_dim_district') }}" 
+    columns:
+      - name: district_name
+        tests: [unique, not_null]
+      - name: district_match_key
+        tests:
+          - unique
+          - not_null:
+              config: {where: "district_name <> 'Unknown'"}
+
+  - name: core_postcode_district_map
+    columns:
+      - name: postcode
+        tests: [unique, not_null]
+
+  - name: core_dim_charging_site
+    description: "{{ doc('core_dim_charging_site') }}"
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+      - name: district_name
+        tests:
+          - relationships:
+              arguments: {to: ref('core_dim_district'), field: district_name}
+
+  - name: core_fact_ev_registrations
+    description: In-scope plug-in light vehicles (BEV + PHEV), first registered Jan 2015 to snapshot date.
+    columns:
+      - name: vehicle_id
+        tests: [unique, not_null]
+      - name: district_name
+        tests:
+          - relationships:
+              arguments: {to: ref('core_dim_district'), field: district_name}
+      - name: ev_category
+        tests:
+          - accepted_values:
+              arguments: {values: ['BEV', 'PHEV']}
+
+  - name: core_fact_charging_connector
+    description: "{{ doc('core_fact_charging_connector') }}"
+    columns:
+      - name: connector_key
+        tests: [unique, not_null]
+      - name: site_id
+        tests:
+          - relationships:
+              arguments: {to: ref('core_dim_charging_site'), field: site_id}
