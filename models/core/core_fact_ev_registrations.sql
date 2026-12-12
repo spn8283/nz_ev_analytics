@@ -23,9 +23,10 @@ left join districts
     on vehicles.district_match_key = districts.district_match_key
 
 where
-    vehicles.ev_category in ('BEV', 'PHEV') {# Pure EVs #} 
-    and vehicles.is_light_vehicle {# Only Cars no Buses or Other #} 
-    and vehicles.first_reg_month_start {# avoid nulls entries #} 
+    vehicles.ev_category in ('BEV', 'PHEV') {# Pure EVs #}
+    and vehicles.is_light_vehicle {# Only Cars no Buses or Other #}
+    and vehicles.first_reg_month_start {# avoid nulls entries #}
     between date_from_parts(
         {{ var('first_reg_year') }}, 1, 1
-    ) and '{{ var("snapshot_date") }}'::date {# Filter by registration date #} 
+    ) and '{{ var("snapshot_date") }}'::date
+{# Filter by registration date #}
