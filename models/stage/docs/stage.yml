@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stage_vehicles
+    description: "{{ doc('stage_vehicles') }}"
+    columns:
+      - name: vehicle_id
+        tests: [unique, not_null]
+      - name: ev_category
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['BEV', 'PHEV', 'Hybrid (no plug)', 'Fuel cell', 'No motive power', 'Other']
+      - name: first_reg_month_start
+        tests:
+          - not_null:
+              config: {severity: warn}
+      - name: tla_name
+        tests:
+          - not_null:
+              config: {severity: warn}      # empy districts
+
+  - name: stage_charging_sites
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+      - name: first_operational_date
+        tests:
+          - not_null:
+              config: {severity: warn}      # for null records
+      - name: dq_outside_nz
+        tests:
+          - accepted_values:
+              arguments: {values: [false]}
+              config: {severity: warn}
+      - name: dq_date_after_snapshot
+        tests:
+          - accepted_values:
+              arguments: {values: [false]}
+              config: {severity: warn}
+
+  - name: stage_charging_connectors
+    columns:
+      - name: connector_key
+        tests: [unique, not_null]
+      - name: site_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stage_charging_sites'), field: site_id}
+      - name: power_kw
+        tests:
+          - not_null:
+              config: {severity: warn}
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 1, max_value: 500}
+              config: {severity: warn}
+      - name: connector_status
+        tests:
+          - accepted_values:
+              arguments: {values: ['Operative', 'Inoperative', 'Unknown']}
+              config: {severity: warn}
+
+  - name: stage_population
+    columns:
+      - name: district_name
+        tests: [unique, not_null]
+      - name: district_match_key
+        tests: [unique, not_null]
+      - name: population
+        tests: [not_null]
