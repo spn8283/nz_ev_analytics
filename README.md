@@ -9,10 +9,10 @@ I have split this task into two separate tasks one is data engineering and one i
 This can be determined after looking at the data so first step is to architect the solution from the dbt snowflake pov as it's clear requirement from the case study
 
 I have went for medallion architecture
-LAND_RAW it's lending area where source data can be ingested using snowflake stage via DBT and it's materialised as a table
-STAGE this is transformation layer and it's materialises of you
-CORE this is also transformation layer it's hold fact and dimension and materialise as a table
-PRESENT this is final area where reporting data can be picked up and it is materialised as a view
+- LAND_RAW it's lending area where source data can be ingested using snowflake stage via DBT and it's materialised as a table
+- STAGE this is transformation layer and it's materialises of you
+- CORE this is also transformation layer it's hold fact and dimension and materialise as a table
+- PRESENT this is final area where reporting data can be picked up and it is materialised as a view
 
 **Data analytics**
 To answer the question I have looked at it from two sides. First is it enough, which means is the number of public chargers keeping up with the number of EVs on the road. Second is it in the right places, which means are the chargers spread where the EVs are registered.
