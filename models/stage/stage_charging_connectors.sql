@@ -9,7 +9,7 @@ with sites as (
         stage_charging_sites.connectors_list
     from {{ ref('stage_charging_sites') }} as stage_charging_sites
 ),
- 
+
 split as (
     select
         t.site_id,
