@@ -54,7 +54,7 @@ Limitations
 - 200 vehicles had the district spelt AUKLAND, these are corrected to Auckland.
 - The count is connectors not sites, one site can have many connectors.
 
-select * from ev_analytics.present.national_by_year order by calendar_year;
-select district_name, bevs, operative_connectors, bevs_per_connector
-from ev_analytics.present.district_summary where not is_unknown order by bevs_per_connector desc nulls first;
-select * from ev_analytics.present.data_quality order by check_order;
+**Queries used**
+`select * from ev_analytics.present.national_by_year order by calendar_year;`
+`select district_name, bevs, operative_connectors, bevs_per_connector from ev_analytics.present.district_summary where not is_unknown order by bevs_per_connector desc nulls first;`
+`select * from ev_analytics.present.data_quality order by check_order;`
