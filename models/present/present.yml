@@ -1,0 +1,34 @@
+version: 2
+
+# present: report-ready views for Power BI. Each view is already aggregated,
+# so Power BI needs no relationships and no DAX.
+# Trade-off: totals are fixed at each view's grain (e.g. district ratios can't be sliced by charger speed).
+
+models:
+  - name: national_by_year
+    description: >
+      One row per year 2015 to snapshot. New and running-total EVs and operative public connectors,
+      and EVs per connector. 2026 is a part year (to 31 May).
+    columns:
+      - name: calendar_year
+        tests: [unique, not_null]
+
+  - name: district_summary
+    description: >
+      One row per district (plus Unknown): EVs, connectors and ratios as at the snapshot.
+      Ratios are blank when a district has no connectors.
+    columns:
+      - name: district_name
+        tests: [unique, not_null]
+
+  - name: charging_sites
+    description: One row per public charging site with location and operative connectors, for the map.
+    columns:
+      - name: site_id
+        tests: [unique, not_null]
+
+  - name: data_quality
+    description: Rows affected by each data quality check and how they were handled.
+    columns:
+      - name: check_order
+        tests: [unique, not_null]
